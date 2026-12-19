@@ -15,6 +15,7 @@ step, server, or account is required.
 
 See [the simulator README](fin02-money-simulator/README.md) for its feature
 overview, example assumptions, and code walkthrough.
+The repository root `index.html` redirects static-site visitors to the demo.
 
 ### Code walkthrough
 
