@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2e9">
+    <title>FIN02 | Money Choices (Simulation)</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="demo-ribbon" role="note">SIMULATION / DEMO ONLY</div>
+
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">FIN02 · A fictional money-choice story</p>
+          <h1>Small choices, changing story.</h1>
+          <p class="intro">
+            Meet Jo, make a few pretend choices, and see how this tiny example
+            model changes the numbers.
+          </p>
+        </div>
+        <button class="button button-quiet restart-button" id="restart-button" type="button">
+          Restart story
+        </button>
+      </header>
+
+      <div class="notice" role="note">
+        <strong>SIMULATION / DEMO ONLY</strong>
+        <span>All people, balances, prices, and outcomes here are fictional. This is not financial advice.</span>
+      </div>
+
+      <section class="story-library" aria-labelledby="story-library-title">
+        <div class="library-heading">
+          <div>
+            <p class="story-kicker">Pick a path</p>
+            <h2 id="story-library-title">Choose a character story</h2>
+          </div>
+          <span class="library-note" id="story-library-note">20 fictional characters</span>
+        </div>
+        <div class="story-arc-list" id="story-arc-list" role="group" aria-label="Character stories"></div>
+      </section>
+
+      <section class="dashboard" aria-label="Fictional balances">
+        <div class="balance-card">
+          <span class="balance-label">Pocket cash</span>
+          <strong class="balance-value" id="cash-balance">$120.00</strong>
+          <span class="balance-detail">Pretend money available now</span>
+        </div>
+        <div class="balance-card balance-card-savings">
+          <span class="balance-label">Savings jar</span>
+          <strong class="balance-value" id="savings-balance">$40.00</strong>
+          <span class="balance-detail">Includes example interest</span>
+        </div>
+        <div class="balance-card balance-card-debt">
+          <span class="balance-label">Demo loan</span>
+          <strong class="balance-value" id="debt-balance">$0.00</strong>
+          <span class="balance-detail">Fictional amount still owed</span>
+        </div>
+      </section>
+
+      <section class="goal-panel" aria-labelledby="goal-title">
+        <div class="goal-copy">
+          <div>
+            <p class="story-kicker">Pretend story target</p>
+            <h2 id="goal-title">Savings-jar goal</h2>
+          </div>
+          <strong id="goal-value">$0.00 of $100.00</strong>
+        </div>
+        <div
+          class="goal-track"
+          id="goal-track"
+          role="progressbar"
+          aria-label="Fictional savings-jar goal progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div class="goal-fill" id="goal-fill"></div>
+        </div>
+        <p class="goal-note">The goal is a made-up learning example, not a recommended real-life target.</p>
+      </section>
+
+      <div class="progress-row">
+        <span id="progress-label">Story 1 of 6</span>
+        <span id="progress-percent">0% complete</span>
+      </div>
+      <div
+        class="progress-track"
+        id="progress-track"
+        role="progressbar"
+        aria-label="Story progress"
+        aria-valuemin="0"
+        aria-valuemax="6"
+        aria-valuenow="0"
+      >
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <ol class="story-milestones" id="story-milestones" aria-label="Story moments"></ol>
+
+      <div class="content-grid">
+        <section class="story-panel" id="story-panel" aria-live="polite">
+          <!-- JavaScript fills this area with one story moment at a time. -->
+        </section>
+
+        <aside class="assumptions-panel" aria-labelledby="assumptions-title">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">i</span>
+            <h2 id="assumptions-title">Example rules</h2>
+          </div>
+          <p class="assumptions-intro">This tiny made-up model keeps the math visible:</p>
+          <ul class="assumption-list">
+            <li><strong>Inflation:</strong> <span id="inflation-summary">one 3% increase</span> on one fictional price in each story.</li>
+            <li><strong>Interest:</strong> <span id="interest-summary">1% added</span> to the savings jar at the start of each story moment, rounded to cents.</li>
+            <li><strong>Default:</strong> an unpaid demo loan gets a <span id="fee-summary">20% example fee</span> at the end.</li>
+          </ul>
+          <p class="assumptions-footnote">
+            These values are invented for this demo and do not describe real products or rates.
+          </p>
+        </aside>
+      </div>
+
+      <section class="flow-panel" aria-labelledby="flow-title">
+        <div class="flow-heading">
+          <div>
+            <p class="story-kicker">So far in this run</p>
+            <h2 id="flow-title">Money-flow visual</h2>
+          </div>
+          <span class="flow-subtitle">Fictional totals · categories shown separately</span>
+        </div>
+        <div class="flow-layout">
+          <div class="flow-chart" id="flow-chart" aria-label="Fictional money flow totals"></div>
+          <div class="flow-history">
+            <h3>Recent story events</h3>
+            <ol id="flow-history-list" aria-live="polite"></ol>
+          </div>
+        </div>
+        <p class="flow-note">Transfers are shown separately from spending; this visual is not a real account statement.</p>
+      </section>
+
+      <section class="tools-grid" aria-label="Demo learning tools">
+        <section class="tool-panel" aria-labelledby="assumption-controls-title">
+          <p class="story-kicker">Presenter controls</p>
+          <h2 id="assumption-controls-title">Assumption controls</h2>
+          <p class="tool-intro">Change the fictional model, then restart a story to apply the values.</p>
+          <label class="control-row" for="inflation-control">
+            <span>Inflation increase</span>
+            <strong id="inflation-value">3%</strong>
+            <input id="inflation-control" type="range" min="0" max="10" step="1" value="3">
+          </label>
+          <label class="control-row" for="interest-control">
+            <span>Jar interest</span>
+            <strong id="interest-value">1%</strong>
+            <input id="interest-control" type="range" min="0" max="5" step="1" value="1">
+          </label>
+          <label class="control-row" for="fee-control">
+            <span>Unpaid-loan fee</span>
+            <strong id="fee-value">20%</strong>
+            <input id="fee-control" type="range" min="0" max="50" step="5" value="20">
+          </label>
+          <button class="button button-quiet" id="reset-assumptions" type="button">Restore example assumptions</button>
+        </section>
+
+        <section class="tool-panel" aria-labelledby="surprise-title">
+          <p class="story-kicker">Optional card</p>
+          <h2 id="surprise-title">Surprise event</h2>
+          <p class="tool-intro">Reveal one fictional event for the current story. It changes only demo balances.</p>
+          <button class="button button-primary" id="surprise-button" type="button">Draw a surprise card</button>
+          <div class="surprise-card" id="surprise-card" role="status" aria-live="polite">
+            No surprise event has been drawn.
+          </div>
+        </section>
+      </section>
+
+      <section class="builder-glossary-grid">
+        <section class="tool-panel" aria-labelledby="builder-title">
+          <p class="story-kicker">Presenter-only setup</p>
+          <h2 id="builder-title">Fictional story builder</h2>
+          <p class="tool-intro">Start a selected character with different fictional sample balances.</p>
+          <label class="builder-row" for="builder-character">
+            <span>Character</span>
+            <select id="builder-character"></select>
+          </label>
+          <label class="builder-row" for="builder-cash">
+            <span>Starting pocket cash</span>
+            <input id="builder-cash" type="number" min="0" max="500" step="5" value="100">
+          </label>
+          <label class="builder-row" for="builder-savings">
+            <span>Starting savings jar</span>
+            <input id="builder-savings" type="number" min="0" max="500" step="5" value="50">
+          </label>
+          <button class="button button-primary" id="builder-run" type="button">Run this fictional setup</button>
+        </section>
+
+        <section class="tool-panel glossary-panel" aria-labelledby="glossary-title">
+          <p class="story-kicker">Plain-language help</p>
+          <h2 id="glossary-title">Money glossary</h2>
+          <details>
+            <summary>Inflation</summary>
+            <p>A general increase in example prices. Here, one fictional price rises once in a story.</p>
+          </details>
+          <details>
+            <summary>Interest</summary>
+            <p>An example amount added to the fictional savings jar. It is not a real product rate.</p>
+          </details>
+          <details>
+            <summary>Borrowing</summary>
+            <p>Taking money from the demo loan and creating a fictional amount owed.</p>
+          </details>
+          <details>
+            <summary>Repayment</summary>
+            <p>Using fictional pocket cash to reduce the demo loan balance.</p>
+          </details>
+          <details>
+            <summary>Default fee</summary>
+            <p>An example fee added only if fictional demo debt remains at the story's end.</p>
+          </details>
+        </section>
+      </section>
+
+      <section class="ideas-panel" aria-labelledby="ideas-title">
+        <div class="ideas-heading">
+          <div>
+            <p class="story-kicker">General learning examples</p>
+            <h2 id="ideas-title">Financial saving tips</h2>
+          </div>
+          <span class="ideas-label">Educational only · not personal advice</span>
+        </div>
+        <div class="idea-cards">
+          <article class="idea-card">
+            <span class="idea-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Give a goal a name</h3>
+              <p>A named goal can make a savings target easier to picture. Jo's jar label is a fictional example, not a suggested target.</p>
+            </div>
+          </article>
+          <article class="idea-card">
+            <span class="idea-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Notice spending patterns</h3>
+              <p>A short, private record can help someone see where money goes. The demo never asks you to enter or share real spending.</p>
+            </div>
+          </article>
+          <article class="idea-card">
+            <span class="idea-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Compare options and costs</h3>
+              <p>The stories contrast made-up prices and free alternatives so the balance changes are easy to see.</p>
+            </div>
+          </article>
+        </div>
+        <p class="ideas-disclaimer">These general examples are not tailored to your circumstances or a recommendation about what to do with real money.</p>
+      </section>
+
+      <footer class="page-footer">
+        <span>Made-up story · No sign-in · No personal information collected</span>
+        <span>Learning prototype, not financial advice</span>
+      </footer>
+    </main>
+  </body>
+</html>
