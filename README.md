@@ -13,6 +13,9 @@ ask for personal information.
 Open `fin02-money-simulator/index.html` in a browser. No installation, build
 step, server, or account is required.
 
+See [the simulator README](fin02-money-simulator/README.md) for its feature
+overview, example assumptions, and code walkthrough.
+
 ### Code walkthrough
 
 - `fin02-money-simulator/index.html` contains the page structure, persistent
